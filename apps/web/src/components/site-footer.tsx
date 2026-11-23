@@ -2,4 +2,40 @@ import { Link } from 'react-router';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { agencyName, contactEmail } from '@/data/agency';
 import { mailtoHref } from '@/lib/contact-links';
-export function SiteFooter(){return <footer className="site-footer"><div className="footer-top"><div><Link className="wordmark" to="/"><ArrowUpRight/>{agencyName}</Link><p>Good marketing. Real direction.<br/>For ministries, businesses and NGOs.</p><a className="footer-email" href={mailtoHref({email:contactEmail})}><Mail size={16}/>{contactEmail}</a></div><div className="footer-links">{['Services','Portfolio','Pricing','About','Contact'].map(x=><Link key={x} to={`/${x.toLowerCase()}`}>{x}</Link>)}</div><Link className="footer-call" to="/contact">Let’s talk growth <ArrowUpRight/></Link></div><div className="footer-bottom"><span>© 2026 {agencyName}. All rights reserved.</span><div><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms</Link></div></div></footer>}
+
+export function SiteFooter() {
+	return (
+		<footer className="site-footer">
+			<Link className="footer-call" to="/contact">
+				<span>Let’s talk growth</span>
+				<span className="footer-call-ic"><ArrowUpRight /></span>
+			</Link>
+			<div className="footer-top">
+				<div>
+					<Link className="wordmark" to="/">
+						<span className="logo-mark"><ArrowUpRight /></span>
+						<span>{agencyName}<span className="brand-dot">.</span></span>
+					</Link>
+					<p>Good marketing. Real direction.<br />For ministries, businesses and NGOs.</p>
+				</div>
+				<div>
+					<p className="footer-label">Explore</p>
+					<div className="footer-links">
+						{['Services', 'Portfolio', 'Pricing', 'About', 'Contact'].map(x => <Link key={x} to={`/${x.toLowerCase()}`}>{x}</Link>)}
+					</div>
+				</div>
+				<div>
+					<p className="footer-label">Get in touch</p>
+					<a className="footer-email" href={mailtoHref({ email: contactEmail })}><Mail size={16} />{contactEmail}</a>
+				</div>
+			</div>
+			<div className="footer-bottom">
+				<span>© 2026 {agencyName}. All rights reserved.</span>
+				<div>
+					<Link to="/privacy-policy">Privacy Policy</Link>
+					<Link to="/terms">Terms</Link>
+				</div>
+			</div>
+		</footer>
+	);
+}

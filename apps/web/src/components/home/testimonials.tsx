@@ -1,4 +1,3 @@
-import { Quote } from 'lucide-react';
 import { testimonials } from '@/data/agency';
 
 /**
@@ -13,15 +12,14 @@ export function Testimonials() {
 
 	return (
 		<section className="section testimonials-section">
-			<div className="section-heading">
-				<div>
-					<h2>What our clients<br />say about working with us.</h2>
-				</div>
+			<div className="section-head">
+				<p className="eyebrow">Client words</p>
+				<h2>What our clients<br /><em>say about working with us.</em></h2>
 			</div>
 			<div className="testimonial-grid">
 				{testimonials.map(t => (
 					<figure className="testimonial" key={t.organisation}>
-						<span className="icon-disc"><Quote size={20} strokeWidth={1.75} /></span>
+						<span className="quote-mark" aria-hidden="true">“</span>
 						{t.placeholder && <span className="sample-badge">Sample — replace with a real quote</span>}
 						<blockquote>{t.quote}</blockquote>
 						<figcaption>

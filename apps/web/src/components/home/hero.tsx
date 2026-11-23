@@ -1,12 +1,20 @@
 import { Link } from 'react-router';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Play } from 'lucide-react';
 
+const pillars = ['The right message.', 'The right people.', 'The right next step.'];
+
 export function Hero() {
 	return (
 		<section className="hero">
+			<p className="eyebrow">Digital marketing agency · Working internationally</p>
+
+			<h1 className="hero-title">
+				<span>More customers.</span>
+				<em>Less guesswork.</em>
+			</h1>
+
 			<div className="hero-grid">
 				<div className="hero-copy">
-					<h1>More customers.<br /><span>Less guesswork.</span></h1>
 					<p className="hero-description">
 						We run your ads, design your creatives and build the website that turns clicks into real
 						conversations — for ministries, businesses and NGOs internationally.
@@ -48,9 +56,12 @@ export function Hero() {
 					</figcaption>
 				</figure>
 			</div>
-			<div className="hero-bottom">
-				<span>The right message. The right people. The right next step.</span>
-				<a href="#services">See how we help <span><ArrowDown size={14} /></span></a>
+
+			<div className="hero-pillars">
+				{pillars.map((p, i) => (
+					<span className="hero-pillar" key={p}><small>0{i + 1}</small>{p}</span>
+				))}
+				<a className="hero-scroll" href="#services">See how we help <span><ArrowDown size={14} /></span></a>
 			</div>
 		</section>
 	);

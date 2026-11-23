@@ -19,8 +19,7 @@ export function SiteHeader() {
 		<header className="site-header">
 			<Link className="wordmark" to="/" aria-label="Home">
 				<span className="logo-mark"><ArrowUpRight /></span>
-				{agencyName}
-				<span className="brand-dot">.</span>
+				<span>{agencyName}<span className="brand-dot">.</span></span>
 			</Link>
 			<nav className="desktop-nav" aria-label="Main navigation">
 				{navItems.map(x => <NavLink key={x} to={`/${x.toLowerCase()}`}>{x}</NavLink>)}
