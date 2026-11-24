@@ -1,33 +1,73 @@
 import { Link, NavLink } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { useDisclosure } from '@/hooks/use-disclosure';
-import { agencyName } from '@/data/agency';
+import { agencyName, contactEmail } from '@/data/agency';
+import { mailtoHref } from '@/lib/contact-links';
 
-const navItems = ['Services', 'Portfolio', 'Pricing', 'About'];
+const navItems = [
+	{ label: 'Services', to: '/services' },
+	{ label: 'Portfolio', to: '/portfolio' },
+	{ label: 'Pricing', to: '/pricing' },
+	{ label: 'About', to: '/about' },
+];
 
-// Critically damped spring: no overshoot for a menu that simply appears.
-const sheetSpring = { type: 'spring', bounce: 0, duration: 0.35 } as const;
+const sheetSpring = { type: 'spring', bounce: 0, duration: 0.32 } as const;
 
 export function SiteHeader() {
-	const menu = useDisclosure();
+	const menu = useDisclosure({ lockScroll: true });
 	const reduceMotion = useReducedMotion();
-	// The sheet grows down from the header it belongs to and leaves the same way.
-	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scaleY: 0.96 };
+	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 };
 
 	return (
 		<header className="site-header">
-			<Link className="wordmark" to="/" aria-label="Home">
-				<span className="logo-mark"><ArrowUpRight /></span>
-				<span>{agencyName}<span className="brand-dot">.</span></span>
-			</Link>
-			<nav className="desktop-nav" aria-label="Main navigation">
-				{navItems.map(x => <NavLink key={x} to={`/${x.toLowerCase()}`}>{x}</NavLink>)}
-			</nav>
-			<Link className="button button--small header-cta" to="/contact"><span className="button-label">Book a free call</span><span className="button-ic"><ArrowRight/></span></Link>
-			<button type="button" className="menu-toggle" {...menu.triggerProps} aria-label="Toggle navigation">
-				{menu.isOpen ? <X size={22} /> : <Menu size={22} />}
-			</button>
+			<div className="site-header-inner">
+				<Link className="wordmark" to="/" aria-label={`${agencyName} home`}>
+					<img
+						className="logo-img"
+						src="/brand/manu-global-logo-on-dark-transparent.svg"
+						alt={agencyName}
+						width="482"
+						height="132"
+					/>
+				</Link>
+
+				<div className="header-meta" aria-hidden="true">
+					<span>Ads · Creative · Web · Video</span>
+					<small>Working internationally</small>
+				</div>
+
+				<nav className="desktop-nav" aria-label="Main navigation">
+					{navItems.map((item, i) => (
+						<NavLink className="nav-cell" key={item.to} to={item.to}>
+							<span className="nav-idx">0{i + 1}</span>
+							<span className="nav-label">{item.label}</span>
+						</NavLink>
+					))}
+				</nav>
+
+				<Link className="header-cta" to="/contact">
+					<span className="header-cta-copy">
+						<small>Free strategy call</small>
+						<strong>Book a call</strong>
+					</span>
+					<ArrowUpRight className="header-cta-arrow" size={18} strokeWidth={2} aria-hidden="true" />
+				</Link>
+
+				<button
+					type="button"
+					className="menu-toggle"
+					{...menu.triggerProps}
+					aria-label={menu.isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+				>
+					<span className="menu-toggle-label">{menu.isOpen ? 'Close' : 'Menu'}</span>
+					<span className="menu-bars" data-open={menu.isOpen || undefined} aria-hidden="true">
+						<span />
+						<span />
+					</span>
+				</button>
+			</div>
+
 			<AnimatePresence>
 				{menu.isOpen && (
 					<motion.nav
@@ -35,11 +75,35 @@ export function SiteHeader() {
 						{...menu.panelProps}
 						aria-label="Mobile navigation"
 						initial={hidden}
-						animate={{ opacity: 1, y: 0, scaleY: 1 }}
+						animate={{ opacity: 1, y: 0 }}
 						exit={hidden}
 						transition={sheetSpring}
 					>
-						{[...navItems, 'Contact'].map(x => <Link key={x} to={`/${x.toLowerCase()}`}>{x}</Link>)}
+						<ol className="mobile-nav-list">
+							{navItems.map((item, i) => (
+								<li key={item.to}>
+									<NavLink className="mobile-nav-link" to={item.to}>
+										<span className="mobile-nav-idx">0{i + 1}</span>
+										<span className="mobile-nav-label">{item.label}</span>
+										<ArrowUpRight size={20} strokeWidth={1.75} aria-hidden="true" />
+									</NavLink>
+								</li>
+							))}
+						</ol>
+
+						<div className="mobile-nav-foot">
+							<Link className="mobile-nav-cta" to="/contact">
+								<span>
+									<small>Free strategy call</small>
+									<strong>Book a call</strong>
+								</span>
+								<ArrowUpRight size={20} strokeWidth={2} aria-hidden="true" />
+							</Link>
+							<a className="mobile-nav-email" href={mailtoHref({ email: contactEmail })}>
+								<Mail size={15} />
+								{contactEmail}
+							</a>
+						</div>
 					</motion.nav>
 				)}
 			</AnimatePresence>

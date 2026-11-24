@@ -16,7 +16,9 @@ import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet, precedence: 'default' },
+	{ rel: 'icon', href: '/brand/manu-global-icon-on-light-transparent.svg', type: 'image/svg+xml' },
 	{ rel: 'icon', href: '/favicon.png', type: 'image/png' },
+	{ rel: 'apple-touch-icon', href: '/favicon.png' },
 	{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 	{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
 	{

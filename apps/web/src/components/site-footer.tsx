@@ -13,8 +13,7 @@ export function SiteFooter() {
 			<div className="footer-top">
 				<div>
 					<Link className="wordmark" to="/">
-						<span className="logo-mark"><ArrowUpRight /></span>
-						<span>{agencyName}<span className="brand-dot">.</span></span>
+						<img className="logo-img" src="/brand/manu-global-logo-on-dark-transparent.svg" alt={agencyName} width="482" height="132"/>
 					</Link>
 					<p>Good marketing. Real direction.<br />For ministries, businesses and NGOs.</p>
 				</div>
