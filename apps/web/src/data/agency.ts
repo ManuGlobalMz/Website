@@ -1,10 +1,8 @@
 export const agencyName = 'Manu Global';
 export const contactEmail = 'info@manuglobal.digital';
 
-// Replace each sample with a real client quote (with their permission), then set placeholder to false.
 export const testimonials: { quote: string; name: string; role?: string; organisation: string; placeholder?: boolean }[] = [
- { quote: 'Add a short quote from New Life Hope Foundation about what it was like to work with you and what the new website has helped them do.', name: '[Client name]', role: '[Role]', organisation: 'New Life Hope Foundation', placeholder: true },
- { quote: 'Add a short quote from Nessa’s Crumb Co. about the website and how it has helped customers find the menu and place orders.', name: '[Client name]', role: 'Owner', organisation: 'Nessa’s Crumb Co.', placeholder: true }
+ { quote: 'I have been using Manu Global for a year and I could not be happier with their attention to details and follow through. They are a great team!', name: 'Dale Hummel', organisation: 'Timeless Netiv Ministries' }
 ];
 export const spaImage = 'https://images.hostinger.com/efaf025e-92fd-451f-90b5-26b80feb8f8e/3f513a34-d6ec-4add-ab3e-80ac71d7ee38.png';
 export const work = [

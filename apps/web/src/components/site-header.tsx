@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { useDisclosure } from '@/hooks/use-disclosure';
 import { agencyName, contactEmail } from '@/data/agency';
 import { mailtoHref } from '@/lib/contact-links';
+import { STUDIO_EASE } from '@/components/motion-primitives';
 
 const navItems = [
 	{ label: 'Services', to: '/services' },
@@ -12,12 +13,18 @@ const navItems = [
 	{ label: 'About', to: '/about' },
 ];
 
-const sheetSpring = { type: 'spring', bounce: 0, duration: 0.32 } as const;
+const sheetSpring = { type: 'spring', bounce: 0, duration: 0.34 } as const;
 
 export function SiteHeader() {
 	const menu = useDisclosure({ lockScroll: true });
 	const reduceMotion = useReducedMotion();
-	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 };
+	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 };
+	const { scrollYProgress } = useScroll();
+	const smoothProgress = useSpring(scrollYProgress, {
+		stiffness: 240,
+		damping: 34,
+		mass: 0.2,
+	});
 
 	return (
 		<header className="site-header">
@@ -68,6 +75,12 @@ export function SiteHeader() {
 				</button>
 			</div>
 
+			<motion.span
+				aria-hidden="true"
+				className="header-progress"
+				style={{ scaleX: smoothProgress }}
+			/>
+
 			<AnimatePresence>
 				{menu.isOpen && (
 					<motion.nav
@@ -81,17 +94,27 @@ export function SiteHeader() {
 					>
 						<ol className="mobile-nav-list">
 							{navItems.map((item, i) => (
-								<li key={item.to}>
+								<motion.li
+									key={item.to}
+									initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ duration: 0.45, delay: 0.05 + i * 0.05, ease: STUDIO_EASE }}
+								>
 									<NavLink className="mobile-nav-link" to={item.to}>
 										<span className="mobile-nav-idx">0{i + 1}</span>
 										<span className="mobile-nav-label">{item.label}</span>
 										<ArrowUpRight size={20} strokeWidth={1.75} aria-hidden="true" />
 									</NavLink>
-								</li>
+								</motion.li>
 							))}
 						</ol>
 
-						<div className="mobile-nav-foot">
+						<motion.div
+							className="mobile-nav-foot"
+							initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.5, delay: 0.24, ease: STUDIO_EASE }}
+						>
 							<Link className="mobile-nav-cta" to="/contact">
 								<span>
 									<small>Free strategy call</small>
@@ -103,7 +126,7 @@ export function SiteHeader() {
 								<Mail size={15} />
 								{contactEmail}
 							</a>
-						</div>
+						</motion.div>
 					</motion.nav>
 				)}
 			</AnimatePresence>

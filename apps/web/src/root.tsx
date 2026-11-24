@@ -8,6 +8,7 @@ import {
 	ScrollRestoration,
 } from 'react-router';
 import type { Route } from './+types/root';
+import { MotionConfig } from 'framer-motion';
 import stylesheet from '@/index.css?url';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -74,7 +75,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <><SiteHeader /><Outlet /><SiteFooter /></>;
+	return (
+		<MotionConfig reducedMotion="user">
+			<SiteHeader />
+			<Outlet />
+			<SiteFooter />
+		</MotionConfig>
+	);
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
