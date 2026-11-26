@@ -443,7 +443,7 @@ h3 { font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.2; }
 .hero-title {
 	display: flex;
 	flex-direction: column;
-	margin-top: 28px;
+	margin-top: 0;
 	font-size: clamp(3.4rem, 10.6vw, 10.25rem);
 	line-height: .9;
 	letter-spacing: -.06em;

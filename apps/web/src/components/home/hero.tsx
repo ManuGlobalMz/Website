@@ -51,10 +51,6 @@ export function Hero() {
 				</g>
 			</svg>
 
-			<Reveal inView={false} y={14} duration={0.6}>
-				<p className="eyebrow eyebrow--live">Digital marketing agency · Working internationally</p>
-			</Reveal>
-
 			<h1 className="hero-title">
 				<LineMask delay={0.06} duration={0.86}>More customers.</LineMask>
 				<LineMask delay={0.18} duration={0.9} className="hero-title-em">
