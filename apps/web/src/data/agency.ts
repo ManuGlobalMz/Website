@@ -2,7 +2,8 @@ export const agencyName = 'Manu Global';
 export const contactEmail = 'info@manuglobal.digital';
 
 export const testimonials: { quote: string; name: string; role?: string; organisation: string; placeholder?: boolean }[] = [
- { quote: 'I have been using Manu Global for a year and I could not be happier with their attention to details and follow through. They are a great team!', name: 'Dale Hummel', organisation: 'Timeless Netiv Ministries' }
+ { quote: 'I have been using Manu Global for a year and I could not be happier with their attention to details and follow through. They are a great team!', name: 'Dale Hummel', organisation: 'Timeless Netiv Ministries' },
+ { quote: 'They have managed our website for some time and have provided excellent oversight. They are thorough, responsive, easy to work with, and very responsible. I highly recommend them for web development and maintenance service.', name: 'Jim Louwsma', role: 'Principal', organisation: 'JMark Partners LLC' }
 ];
 export const spaImage = 'https://images.hostinger.com/efaf025e-92fd-451f-90b5-26b80feb8f8e/3f513a34-d6ec-4add-ab3e-80ac71d7ee38.png';
 export const work = [
